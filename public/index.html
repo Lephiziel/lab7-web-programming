@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Переплёт — личная библиотека</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="masthead"><div class="shell mast-inner"><a class="wordmark" href="/">ПЕРЕПЛЁТ<span>Личная библиотека</span></a><span id="connection" class="connection">Подключение…</span></div></header>
+<main class="shell">
+<section class="intro"><div><p class="kicker">Ваш читательский дневник</p><h1>Книги, которые<br> <em>остаются с вами.</em></h1><p class="intro-copy">Собирайте список чтения и отмечайте прогресс — от первой страницы до последней.</p></div><div class="book-art" aria-hidden="true"><div class="spine s1">Э С С Е</div><div class="spine s2">С Т Р А Н И Ц Ы</div><div class="spine s3">Р О М А Н</div><div class="spine s4">К Л А С С И К А</div><div class="spine s5">Н О Н - Ф И К Ш Н</div></div></section>
+<section class="stats" aria-label="Статистика чтения"><div><span>В библиотеке</span><strong id="total">—</strong></div><div><span>Читаю сейчас</span><strong id="reading">—</strong></div><div><span>Прочитано</span><strong id="finished">—</strong></div><div><span>Страниц прочитано</span><strong id="pages_read">—</strong></div></section>
+<section aria-labelledby="catalog-title" class="catalog"><div class="catalog-heading"><h2 id="catalog-title">Моя полка</h2><button class="primary" id="add" type="button">+ Добавить книгу</button></div>
+<div class="tools"><div class="tabs" aria-label="Фильтр по статусу"><button data-status="" aria-pressed="true">Все</button><button data-status="reading" aria-pressed="false">Читаю</button><button data-status="planned" aria-pressed="false">В планах</button><button data-status="finished" aria-pressed="false">Прочитано</button></div><div class="filters"><label><span class="sr">Поиск книги</span><input id="search" type="search" placeholder="Название или автор"></label><label><span class="sr">Жанр</span><select id="genre-filter"><option value="">Все жанры</option></select></label></div></div>
+<p class="notice" id="notice" role="status"></p><div id="book-list" class="book-list" aria-live="polite"></div></section>
+</main><footer class="shell footer"><span>Переплёт</span><span>Лабораторная работа № 7 · WEB-программирование</span></footer>
+<dialog id="editor"><form id="book-form"><div class="dialog-heading"><h2 id="dialog-title">Добавить книгу</h2><button class="icon-btn" type="button" id="close" aria-label="Закрыть">×</button></div>
+<label>Название<input name="title" required maxlength="200"></label><label>Автор<input name="author" required maxlength="150"></label>
+<div class="form-grid"><label>Жанр<select name="genre_id" required></select></label><label>Статус<select name="status"><option value="planned">В планах</option><option value="reading">Читаю</option><option value="finished">Прочитано</option></select></label></div>
+<div class="form-grid"><label>Всего страниц<input name="pages" type="number" min="1" max="100000" required></label><label>Прочитано<input name="pages_read" type="number" min="0" max="100000" required value="0"></label></div>
+<p id="form-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" id="cancel" class="secondary">Отмена</button><button type="submit" class="primary" id="save">Сохранить</button></div>
+</form></dialog>
+</body></html>
